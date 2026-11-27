@@ -52,7 +52,8 @@ const CSP_REPORT_ONLY = [
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  // Nexora embed: framing is allowed only from the Nexora Preview host (CSP frame-ancestors supersedes X-Frame-Options).
+  { key: "Content-Security-Policy", value: "frame-ancestors 'self' https://nexora-canva-preview.vercel.app" },
   // Browsers ignore HSTS over plain HTTP, so self-hosters behind
   // http:// are unaffected by definition — the header only starts
   // counting once the host is served over TLS (reverse proxy,
